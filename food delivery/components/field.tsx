@@ -2,7 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { Colors } from "../constants/colors";
-
 interface FieldProps {
   placeholder: string;
   value: string;
@@ -11,7 +10,6 @@ interface FieldProps {
   iconName: keyof typeof Ionicons.glyphMap;
   label: string;
 }
-
 const Field = ({
   placeholder,
   value,
@@ -22,7 +20,6 @@ const Field = ({
 }: FieldProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const theme = Colors.light;
-
   return (
     <View style={styles.container}>
       <Text
@@ -69,14 +66,11 @@ const Field = ({
     </View>
   );
 };
-
 export default Field;
-
 const styles = StyleSheet.create({
   container: {
     marginBottom: 16,
   },
-
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -92,12 +86,10 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
   },
-
   input: {
     flex: 1,
     fontSize: 14,
   },
-
   label: {
     fontSize: 14,
     fontWeight: "500",

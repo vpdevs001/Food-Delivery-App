@@ -3,15 +3,12 @@ import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Colors } from "../constants/colors";
-
 const GetStartedPage = ({ navigation }: any) => {
   const theme = Colors.light;
-
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: theme.background }]}
     >
-      {/* Hero Image Section */}
       <View style={styles.imageContainer}>
         <View
           style={[
@@ -23,7 +20,6 @@ const GetStartedPage = ({ navigation }: any) => {
         </View>
       </View>
 
-      {/* Build three small cards such that they can fit in a single line inside a mobile screen, all have a big text and small descriptiont test, first one contains rating by customers 5/5 your own creative description for it and second one is downlaods 100 m+, 3rd one is order placed 1 billion+ */}
       <View style={styles.cardsContainer}>
         <View style={styles.card}>
           <Text style={styles.cardTitle}>5/5</Text>
@@ -39,7 +35,6 @@ const GetStartedPage = ({ navigation }: any) => {
         </View>
       </View>
 
-      {/* Content Section */}
       <View style={styles.contentContainer}>
         <Text
           style={[
@@ -60,7 +55,6 @@ const GetStartedPage = ({ navigation }: any) => {
           minutes
         </Text>
 
-        {/* Features Section */}
         <View style={styles.featuresContainer}>
           <View style={styles.featureItem}>
             <View
@@ -121,7 +115,6 @@ const GetStartedPage = ({ navigation }: any) => {
         </View>
       </View>
 
-      {/* Button Section */}
       <View style={styles.btnContainer}>
         <Pressable
           style={({ pressed }) => [
@@ -144,9 +137,7 @@ const GetStartedPage = ({ navigation }: any) => {
     </SafeAreaView>
   );
 };
-
 export default GetStartedPage;
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -154,14 +145,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 20,
   },
-
   imageContainer: {
     alignItems: "center",
     justifyContent: "center",
     marginTop: 20,
     marginBottom: 10,
   },
-
   imagePlaceholder: {
     width: 200,
     height: 200,
@@ -174,60 +163,50 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 8,
   },
-
   contentContainer: {
     flex: 1,
     justifyContent: "center",
   },
-
   mainHeading: {
     fontSize: 32,
     fontWeight: "700",
     marginBottom: 12,
     lineHeight: 40,
   },
-
   subheading: {
     fontSize: 16,
     lineHeight: 24,
     marginBottom: 32,
   },
-
   cardsContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
     gap: 12,
     marginBottom: 32,
   },
-
   card: {
     flex: 1,
     alignItems: "center",
   },
-
   cardTitle: {
     fontSize: 20,
     fontWeight: "bold",
     marginBottom: 8,
   },
-
   cardDescription: {
     fontSize: 12,
     textAlign: "center",
     fontWeight: "500",
   },
-
   featuresContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
     gap: 12,
   },
-
   featureItem: {
     flex: 1,
     alignItems: "center",
   },
-
   featureIcon: {
     width: 56,
     height: 56,
@@ -236,17 +215,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 12,
   },
-
   featureText: {
     fontSize: 12,
     textAlign: "center",
     fontWeight: "500",
   },
-
   btnContainer: {
     paddingVertical: 20,
   },
-
   btn: {
     flexDirection: "row",
     paddingVertical: 16,
@@ -261,7 +237,6 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 6,
   },
-
   btnText: {
     fontSize: 16,
     fontWeight: "600",

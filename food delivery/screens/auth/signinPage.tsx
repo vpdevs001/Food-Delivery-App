@@ -5,12 +5,16 @@ import { Pressable, StyleSheet, Text, View, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
 import { Colors } from "../../constants/colors";
-
 export default function SignInPage({ navigation }: any) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const theme = Colors.light;
-
+  const handleSignIn = () => {
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "Main" }],
+    });
+  };
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: theme.background }]}
@@ -19,7 +23,6 @@ export default function SignInPage({ navigation }: any) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Header */}
         <View style={styles.headerContainer}>
           <Text
             style={[
@@ -39,21 +42,15 @@ export default function SignInPage({ navigation }: any) {
           </Text>
         </View>
 
-        {/* Icon Circle */}
         <View
           style={[
             styles.iconContainer,
             { backgroundColor: theme.primary + "15" },
           ]}
         >
-          <MaterialIcons
-            name="login"
-            size={60}
-            color={theme.primary}
-          />
+          <MaterialIcons name="login" size={60} color={theme.primary} />
         </View>
 
-        {/* Form Container */}
         <View style={styles.formContainer}>
           <Field
             label={"Email Address"}
@@ -73,7 +70,6 @@ export default function SignInPage({ navigation }: any) {
             iconName="lock-closed-outline"
           />
 
-          {/* Forgot Password Link */}
           <Pressable style={styles.forgotContainer}>
             <Text
               style={[
@@ -85,13 +81,13 @@ export default function SignInPage({ navigation }: any) {
             </Text>
           </Pressable>
 
-          {/* Sign In Button */}
-          <Button text="Sign In" onPress={() => {}} disabled={false} />
+          <Button text="Sign In" onPress={handleSignIn} disabled={false} />
         </View>
 
-        {/* Divider */}
         <View style={styles.dividerContainer}>
-          <View style={[styles.divider, { backgroundColor: theme.inputBorder }]} />
+          <View
+            style={[styles.divider, { backgroundColor: theme.inputBorder }]}
+          />
           <Text
             style={[
               styles.dividerText,
@@ -100,15 +96,19 @@ export default function SignInPage({ navigation }: any) {
           >
             Or continue with
           </Text>
-          <View style={[styles.divider, { backgroundColor: theme.inputBorder }]} />
+          <View
+            style={[styles.divider, { backgroundColor: theme.inputBorder }]}
+          />
         </View>
 
-        {/* Social Sign In */}
         <View style={styles.socialContainer}>
           <Pressable
             style={[
               styles.socialButton,
-              { borderColor: theme.inputBorder, backgroundColor: theme.cardBackground },
+              {
+                borderColor: theme.inputBorder,
+                backgroundColor: theme.cardBackground,
+              },
             ]}
           >
             <MaterialIcons name="phone" size={28} color={theme.textPrimary} />
@@ -116,14 +116,20 @@ export default function SignInPage({ navigation }: any) {
           <Pressable
             style={[
               styles.socialButton,
-              { borderColor: theme.inputBorder, backgroundColor: theme.cardBackground },
+              {
+                borderColor: theme.inputBorder,
+                backgroundColor: theme.cardBackground,
+              },
             ]}
           >
-            <MaterialIcons name="language" size={28} color={theme.textPrimary} />
+            <MaterialIcons
+              name="language"
+              size={28}
+              color={theme.textPrimary}
+            />
           </Pressable>
         </View>
 
-        {/* Footer */}
         <View style={styles.footerContainer}>
           <Text
             style={[
@@ -148,7 +154,6 @@ export default function SignInPage({ navigation }: any) {
     </SafeAreaView>
   );
 }
-
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,

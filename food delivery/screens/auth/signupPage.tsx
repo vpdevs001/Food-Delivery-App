@@ -5,16 +5,19 @@ import { Pressable, StyleSheet, Text, View, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
 import { Colors } from "../../constants/colors";
-
 export default function SignUpPage({ navigation }: any) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [agreeTerms, setAgreeTerms] = useState(false);
-
   const theme = Colors.light;
-
+  const handleSignUp = () => {
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "Main" }],
+    });
+  };
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: theme.background }]}
@@ -23,7 +26,6 @@ export default function SignUpPage({ navigation }: any) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Header */}
         <View style={styles.headerContainer}>
           <Text
             style={[
@@ -43,21 +45,15 @@ export default function SignUpPage({ navigation }: any) {
           </Text>
         </View>
 
-        {/* Icon Circle */}
         <View
           style={[
             styles.iconContainer,
             { backgroundColor: theme.primary + "15" },
           ]}
         >
-          <MaterialIcons
-            name="person-add"
-            size={60}
-            color={theme.primary}
-          />
+          <MaterialIcons name="person-add" size={60} color={theme.primary} />
         </View>
 
-        {/* Form Container */}
         <View style={styles.formContainer}>
           <Field
             label={"Full Name"}
@@ -95,7 +91,6 @@ export default function SignUpPage({ navigation }: any) {
             iconName="lock-closed-outline"
           />
 
-          {/* Terms and Conditions */}
           <View style={styles.termsContainer}>
             <Pressable
               style={styles.checkbox}
@@ -133,11 +128,13 @@ export default function SignUpPage({ navigation }: any) {
             </Pressable>
           </View>
 
-          {/* Sign Up Button */}
-          <Button text="Create Account" onPress={() => {}} disabled={false} />
+          <Button
+            text="Create Account"
+            onPress={handleSignUp}
+            disabled={false}
+          />
         </View>
 
-        {/* Footer */}
         <View style={styles.footerContainer}>
           <Text
             style={[
@@ -162,7 +159,6 @@ export default function SignUpPage({ navigation }: any) {
     </SafeAreaView>
   );
 }
-
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,

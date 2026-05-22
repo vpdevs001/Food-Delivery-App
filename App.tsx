@@ -1,3 +1,5 @@
+import "react-native-gesture-handler";
+import "react-native-reanimated";
 import {
   useFonts,
   Poppins_400Regular,
@@ -8,18 +10,34 @@ import {
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { StyleSheet, View, ActivityIndicator } from "react-native";
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { NavigationContainer, LinkingOptions } from "@react-navigation/native";
 import { Colors } from "./food delivery/constants/colors";
-import GetStartedPage from "./food delivery/screens/getStarted";
-import SignInPage from "./food delivery/screens/auth/signinPage";
-import SignUpPage from "./food delivery/screens/auth/signupPage";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-
-const Stack = createNativeStackNavigator();
-
+import { CartProvider } from "./food delivery/context/CartContext";
+import RootNavigator, {
+  RootStackParamList,
+} from "./food delivery/navigation/RootNavigator";
 SplashScreen.preventAutoHideAsync();
-
+const linking: LinkingOptions<RootStackParamList> = {
+  prefixes: ["foodapp://"],
+  config: {
+    screens: {
+      Main: {
+        screens: {
+          MainTabs: {
+            screens: {
+              HomeTab: {
+                screens: {
+                  RestaurantDetail: "restaurant/:id",
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+};
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
     "Poppins-Regular": Poppins_400Regular,
@@ -27,13 +45,11 @@ export default function App() {
     "Poppins-SemiBold": Poppins_600SemiBold,
     "Poppins-Bold": Poppins_700Bold,
   });
-
   useEffect(() => {
     if (fontsLoaded || fontError) {
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded, fontError]);
-
   if (!fontsLoaded && !fontError) {
     return (
       <View
@@ -43,20 +59,19 @@ export default function App() {
       </View>
     );
   }
-
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="GetStarted" component={GetStartedPage} />
-          <Stack.Screen name="SignIn" component={SignInPage} />
-          <Stack.Screen name="SignUp" component={SignUpPage} />
-        </Stack.Navigator>
-      </NavigationContainer>
+      <CartProvider>
+        <NavigationContainer
+          linking={linking}
+          fallback={<ActivityIndicator size="large" />}
+        >
+          <RootNavigator />
+        </NavigationContainer>
+      </CartProvider>
     </SafeAreaProvider>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,

@@ -1,6 +1,5 @@
 import { StyleSheet, Text, Pressable } from "react-native";
 import { Colors } from "../constants/colors";
-
 interface ButtonProps {
   text: string;
   onPress: () => void;
@@ -8,7 +7,6 @@ interface ButtonProps {
   variant?: "primary" | "secondary";
   loading?: boolean;
 }
-
 const Button = ({
   text,
   onPress,
@@ -17,7 +15,6 @@ const Button = ({
   loading = false,
 }: ButtonProps) => {
   const theme = Colors.light;
-
   const isPrimary = variant === "primary";
   const buttonStyle = [
     styles.button,
@@ -30,7 +27,6 @@ const Button = ({
         },
     disabled && styles.disabled,
   ];
-
   const textStyle = [
     styles.buttonText,
     {
@@ -38,7 +34,6 @@ const Button = ({
       fontFamily: "Poppins-SemiBold",
     },
   ];
-
   return (
     <Pressable
       style={({ pressed }) => [
@@ -52,9 +47,7 @@ const Button = ({
     </Pressable>
   );
 };
-
 export default Button;
-
 const styles = StyleSheet.create({
   button: {
     paddingVertical: 16,
